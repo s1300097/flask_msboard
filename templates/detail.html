@@ -1,0 +1,52 @@
+{% extends 'base.html' %}
+
+{% block body %}
+<div class="container py-5"> <!-- 戻るボタン -->
+    <div class="mb-3">
+        <a href="/" class="btn btn-outline-secondary"> ← 投稿一覧へ戻る </a>
+    </div> 
+    <!-- 投稿詳細 -->
+    <div class="card shadow-sm mb-4">
+        <div class="card-header bg-primary text-white">
+            <h3 class="mb-0">{{ post.user }}</h3> {{ post.date }}
+        </div>
+        <div class="card-body">
+            <p class="card-text fs-5"> {{ post.title }} </p>
+            <br>
+            <p class="card-text fs-3"> {{ post.detail }} </p>
+        </div>
+    </div>
+    <!-- 返信一覧 -->
+    <h4 class="mb-3">返信一覧</h4> 
+    {% if post.replies %} 
+        {% for reply in post.replies %} 
+        <div class="card mb-3">
+            <div class="card-header">
+                <strong>{{ reply.name }}</strong>
+            </div>
+            <div class="card-body">
+                <p class="mb-0"> {{ reply.body }} </p>
+            </div>
+        </div> {% endfor %} 
+    {% else %} 
+        <div class="alert alert-secondary"> まだ返信はありません </div> 
+    {% endif %} 
+    <!-- 返信フォーム -->
+    <div class="card shadow-sm mt-5">
+        <div class="card-header bg-success text-white"> 新しい返信 </div>
+        <div class="card-body">
+            <form action="/post/{{ post.id }}" method="POST">
+                <div class="mb-3">
+                    <label class="form-label"> ユーザーネーム </label>
+                    <input type="text" name="name" class="form-control" required> 
+                </div>
+                <div class="mb-3"> 
+                    <label class="form-label"> 本文 </label> 
+                    <textarea name="body" rows="4" class="form-control" required></textarea> 
+                </div> 
+                <button type="submit" class="btn btn-success"> 返信する </button>
+            </form>
+        </div>
+    </div>
+</div>
+{% endblock %}
