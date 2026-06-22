@@ -4,24 +4,31 @@ from datetime import datetime
 
 
 app = Flask(__name__)
-app.config['SQLALCHEMY_DATABASE_URI'] = 'sqlite:///MessageBoard.db'
-db = SQLAlchemy(app)
 
 
-# 入力してもらう列４つ定義（名前、題名、内容、入力があった時点の日付）
-class Post(db.Model):
-    id = db.Column(db.Integer, primary_key=True)
-    user = db.Column(db.String(30), nullable=False)
-    title = db.Column(db.String(30), nullable=False)
-    detail = db.Column(db.String(100))
-    date = db.Column(db.DateTime, nullable=False)
+# 入力してもらう列４つ定義（名前、題名、内容、入力があった時点の日付）、リスト型
+class Post:
+    def __init__(self, id:int, user:str, title:str, detail:str):
+        self.id = id
+        self.user = user.strip()
+        self.title = title.strip()
+        self.detail = detail.strip()
+        self.date = datetime.now()
+
+    def to_dict(self):
+        return {
+            'id': self.id,
+            'user': self.user,
+            'title': self.title,
+            'detail': self.detail,
+            'date': self.date.strftime('%Y-%m-%d %H:%M')
+        }
 
 
 # Get時とPost時の分岐
 @app.route('/', methods=['GET', 'POST'])
 def index():
     if request.method == 'GET':
-        posts = Post.query.all()
         return posts
 
     else:
