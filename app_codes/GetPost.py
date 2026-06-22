@@ -1,8 +1,8 @@
-from flask import Flask
+from flask import Flask, render_template
 from flask_sqlalchemy import SQLAlchemy
 from datetime import datetime
 
-# これはインポートしても良いのか？
+
 app = Flask(__name__)
 app.config['SQLALCHEMY_DATABASE_URI'] = 'sqlite:///todo.db'
 db = SQLAlchemy(app)
@@ -36,3 +36,9 @@ def index():
         db.session.add(new_post)
         db.session.commit()
         return redirect('/')
+@app.route('/input')
+def input():
+    return render_template('input.html')
+
+if __name__ == "__main__":
+    app.run()
