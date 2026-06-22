@@ -1,10 +1,19 @@
 # 2026 Pythonフレームワーク研修
-## 実装目標
-
+## 概要
+掲示板にメッセージを投稿し、投稿一覧を確認できるアプリです。
+データベースは使用せず、Pythonのグローバル変数に投稿内容を保存します。
 
 ## 開発環境
 - Python 3.x
-- Flask`
+- Flask
+
+## ディレクトリ構成
+```text
+/flask_sample (project-root)
+  ├── .gitignore       # Gitの除外設定
+  ├── app.py           # エントリーポイント
+  └── templates/       # HTMLファイル
+```
 
 ## 開発のルール
 ### Gitのワークフロー（Git Flow）
@@ -42,11 +51,6 @@
 仮想環境の起動
 ```bash
 source venv/Scripts/activate
-```
-
-ライブラリのインストール
-```bash
-pip install -r requirements.txt
 ```
 
 flask の起動

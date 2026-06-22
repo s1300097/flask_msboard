@@ -1,17 +1,23 @@
 from flask import Flask
+from flask_sqlalchemy import SQLAlchemy
 from datetime import datetime
 
-# 入力してもらう列４つ定義（名前、題名、内容、日付）
-# db.Model部分は後に変える
+# これはインポートしても良いのか？
+app = Flask(__name__)
+app.config['SQLALCHEMY_DATABASE_URI'] = 'sqlite:///todo.db'
+db = SQLAlchemy(app)
+
+
+# 入力してもらう列４つ定義（名前、題名、内容、入力があった時点の日付）
 class Post(db.Model):
-    user = db.Column(db.String(30), primary_key=True)
+    id = db.Column(db.Integer, primary_key=True)
+    user = db.Column(db.String(30), nullable=False)
     title = db.Column(db.String(30), nullable=False)
     detail = db.Column(db.String(100))
     date = db.Column(db.DateTime, nullable=False)
 
 
 # Get時とPost時の分岐
-# index.html部分も後に変える
 @app.route('/', methods=['GET', 'POST'])
 def index():
     if request.method == 'GET':
@@ -19,12 +25,12 @@ def index():
         return render_template('index.html', posts=posts)
 
     else:
-	user = request.form.get('user')
+        user = request.form.get('user')
         title = request.form.get('title')
         detail = request.form.get('detail')
-        date = request.form.get('date')
         
-        date = datetime.strptime(date, '%Y-%m-%d')
+        date = datetime.now().strptime('%Y-%m-%d %H:%M')
+
         new_post = Post(user=user, title=title, detail=detail, date=date)
 
         db.session.add(new_post)
