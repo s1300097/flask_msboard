@@ -1,52 +1,86 @@
 {% extends 'base.html' %}
 
 {% block body %}
-<div class="container py-5"> <!-- 戻るボタン -->
-    <div class="mb-3">
-        <a href="/" class="btn btn-outline-secondary"> ← 投稿一覧へ戻る </a>
-    </div> 
-    <!-- 投稿詳細 -->
-    <div class="card shadow-sm mb-4">
-        <div class="card-header bg-primary text-white">
-            <h3 class="mb-0">{{ post.user }}</h3> {{ post.date }}
+<div class="container py-5" style="max-width: 800px;">
+    <div class="d-flex justify-content-between">
+        <div class="mb-4">
+            <a href="/" class="text-decoration-none text-muted"> <i class="bi bi-arrow-left"></i> ← 投稿一覧へ戻る </a>
         </div>
-        <div class="card-body">
-            <p class="card-text fs-5"> {{ post.title }} </p>
-            <br>
-            <p class="card-text fs-3"> {{ post.detail }} </p>
+        <!-- <button type="button" class="btn btn-primary" data-toggle="modal" data-target="#testModal">削除</button> -->
+    </div>
+
+    <!-- <div class="modal fade" id="testModal" tabindex="-1" role="dialog" aria-labelledby="basicModal" aria-hidden="true">
+            <div class="modal-dialog">
+                <div class="modal-content">
+                    <div class="modal-header">
+                        <h4 class="modal-title" id="myModalLabel">削除確認画面</h4>
+                    </div>
+                    <div class="modal-body">
+                        <label>データを削除しますか？</label>
+                    </div>
+                    <div class="modal-footer">
+                        <button type="button" class="btn btn-default" data-dismiss="modal">閉じる</button>
+                        <button type="button" class="btn btn-danger">削除</button>
+                    </div>
+                </div>
+            </div>
+        </div> -->
+
+    <div class="d-flex mb-5">
+        <div class="flex-shrink-0">
+            <div class="bg-secondary text-white rounded-circle d-flex align-items-center justify-content-center" 
+                 style="width: 40px; height: 40px;">
+                {{ post.user|first|upper }}
+            </div>
+        </div>
+        <div class="flex-grow-1 ms-3">
+            <div class="d-flex align-items-baseline gap-2 mb-1">
+                <h5 class="mb-0 fw-bold">{{ post.user }}</h5>
+                <small class="text-muted">{{ post.date }}</small>
+            </div>
+            <div class="bg-light p-3 rounded border">
+                <h4 class="mb-2">{{ post.title }}</h4>
+                <p class="mb-0">{{ post.detail }}</p>
+            </div>
         </div>
     </div>
-    <!-- 返信一覧 -->
-    <h4 class="mb-3">返信一覧</h4> 
-    {% if post.replies %} 
-        {% for reply in post.replies %} 
-        <div class="card mb-3">
-            <div class="card-header">
-                <strong>{{ reply.name }}</strong>
-            </div>
-            <div class="card-body">
-                <p class="mb-0"> {{ reply.body }} </p>
-            </div>
-        </div> {% endfor %} 
-    {% else %} 
-        <div class="alert alert-secondary"> まだ返信はありません </div> 
-    {% endif %} 
-    <!-- 返信フォーム -->
-    <div class="card shadow-sm mt-5">
-        <div class="card-header bg-success text-white"> 新しい返信 </div>
-        <div class="card-body">
-            <form action="/post/{{ post.id }}" method="POST">
-                <div class="mb-3">
-                    <label class="form-label"> ユーザーネーム </label>
-                    <input type="text" name="name" class="form-control" required> 
+
+    <hr class="my-4">
+
+    <h5 class="mb-3">返信</h5> 
+        {% if post.replies %}
+            {% for reply in post.replies %}
+            <div class="d-flex mb-3">
+                <div class="flex-shrink-0">
+                <div class="bg-primary text-white rounded-circle d-flex align-items-center justify-content-center" style="width: 36px; height: 36px;">
+                        {{ reply.name|first|upper }}
+                    </div>
                 </div>
-                <div class="mb-3"> 
-                    <label class="form-label"> 本文 </label> 
-                    <textarea name="body" rows="4" class="form-control" required></textarea> 
-                </div> 
-                <button type="submit" class="btn btn-success"> 返信する </button>
+                <div class="flex-grow-1 ms-3">
+                <div class="d-flex align-items-baseline gap-2 mb-1">
+                    <span class="fw-bold">{{ reply.name }}</span>
+                    <small class="text-muted">{{ reply.date }}</small>
+                    </div>
+                <p class="mb-0">{{ reply.body }}</p>
+                </div>
+            </div>
+            {% endfor %}
+        {% else %}
+        {% endif %}
+        <div class="text-muted small mb-4">返信はまだありません</div>
+        <div class="alert alert-secondary">返信はまだありません</div>
+
+    <div class="mt-5 p-3 border rounded bg-white shadow-sm">
+        <h6 class="mb-2">新しい返信を投稿</h6>
+            <form action="/post/{{ post.id }}" method="POST">
+                <div class="mb-2">
+                    <input type="text" name="name" class="form-control form-control-sm" placeholder="表示名" required>
+                </div>
+            <div class="mb-3"> 
+                <textarea name="body" rows="3" class="form-control" placeholder="メッセージを入力..." required></textarea> 
+                </div>
+            <button type="submit" class="btn btn-primary px-4"> 送信 </button>
             </form>
-        </div>
     </div>
 </div>
 {% endblock %}
