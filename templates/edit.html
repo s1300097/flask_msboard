@@ -1,0 +1,25 @@
+{% extends 'base.html' %}
+
+{% block body %}
+<h2>編集</h2>
+<div class="form">
+    <form action="/edit/{{ post.id }}" method='POST'>
+        <p>
+            <label for="user">User</label>
+            <input type="text" name="user" value={{ post.user }} required>
+        </p>
+        
+        <p>
+            <label for="title">Title</label>
+            <input type="text" name="title" value={{ post.title }} required>
+        </p>
+        
+        <p>
+            <label for="detail">Detail</label>
+            <input type="text" name="detail" value={{ post.detail }} required>
+        </p>
+
+        <button type="submit" class="btn btn-primary px-4"> 編集を投稿 </button>
+    </form>
+</div>
+{% endblock %}
