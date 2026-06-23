@@ -11,6 +11,7 @@ class Post:
         self.title = title.strip()
         self.detail = detail.strip()
         self.date = datetime.now()
+        self.replies = []
 
     def to_dict(self):
         return {
@@ -19,6 +20,7 @@ class Post:
             'title': self.title,
             'detail': self.detail,
             'date': self.date.strftime('%Y-%m-%d %H:%M')
+            'replies': self.replies
         }
 posts = []
 
