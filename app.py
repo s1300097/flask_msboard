@@ -24,12 +24,12 @@ def detail(post_id):
         return redirect("/post/" + str(p.id))
 
 
-@app.root("/post/<int:post_id>/delete", methods=['POST'])
+@app.route("/post/<int:post_id>/delete", methods=['POST'])
 def delete():
     pass
 
 
-@app.root("/edit/<int:post_id>", methods=['GET', 'POST'])
+@app.route("/edit/<int:post_id>", methods=['GET', 'POST'])
 def edit():
     pass
 
