@@ -25,23 +25,27 @@ class Post:
         }
 posts = []
 
+next_id = 1
+
 # Get時とPost時の分岐
 @app.route('/', methods=['GET', 'POST'])
 def index():
     if request.method == 'GET':
-        return posts[0].to_dict()
+        post_list = [post.to_dict() for post in reversed(posts)]
+        return post_list
 
     else:
-        id = 1
         user = request.form.get('user')
         title = request.form.get('title')
         detail = request.form.get('detail')
 
-        new_post = Post(id=id, user=user, title=title, detail=detail)
+        if title and detail:
+            global next_id
+            new_post = Post(id=next_id, user=user, title=title, detail=detail)
+            posts.append(new_post)
+            next_id += 1
+            return redirect('/')
 
-        posts.append(new_post)
-
-        return redirect('/')
 @app.route('/input')
 def input():
     return render_template('input.html')
