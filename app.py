@@ -19,7 +19,7 @@ class Post:
             'user': self.user,
             'title': self.title,
             'detail': self.detail,
-            'date': self.date.strftime('%Y-%m-%d %H:%M')
+            'date': self.date.strftime('%Y-%m-%d %H:%M'),
             'replies': self.replies
         }
 posts = []
