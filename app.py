@@ -23,25 +23,24 @@ class Post:
             'detail': self.detail,
             'date': self.date.strftime('%Y-%m-%d %H:%M')
         }
-
+posts = []
 
 # Get時とPost時の分岐
 @app.route('/', methods=['GET', 'POST'])
 def index():
     if request.method == 'GET':
-        return posts
+        return posts[0].to_dict()
 
     else:
+        id = 1
         user = request.form.get('user')
         title = request.form.get('title')
         detail = request.form.get('detail')
-        
-        date = datetime.now().strptime('%Y-%m-%d %H:%M')
 
-        new_post = Post(user=user, title=title, detail=detail, date=date)
+        new_post = Post(id=id, user=user, title=title, detail=detail)
 
-        db.session.add(new_post)
-        db.session.commit()
+        posts.append(new_post)
+
         return redirect('/')
 @app.route('/input')
 def input():
