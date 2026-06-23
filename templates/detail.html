@@ -2,41 +2,48 @@
 
 {% block body %}
 <div class="container py-5" style="max-width: 800px;">
-    <div class="d-flex justify-content-between">
-        <div class="mb-4">
+    <div class="d-flex align-items-center justify-content-between mb-4">
+        <div>
             <a href="/" class="text-decoration-none text-muted"> <i class="bi bi-arrow-left"></i> ← 投稿一覧へ戻る </a>
         </div>
-        <!-- <button type="button" class="btn btn-primary" data-toggle="modal" data-target="#testModal">削除</button> -->
+        <!-- {% if is_author %}
+        <div>
+            <a href="/edit/{{ post.id }}" class="btn btn-outline-primary">編集</a>
+            <button type="button" class="btn btn-sm btn-danger" data-toggle="modal" data-target="#testModal">削除</button>
+        </div>
+        {% endif %} -->
     </div>
 
     <!-- <div class="modal fade" id="testModal" tabindex="-1" role="dialog" aria-labelledby="basicModal" aria-hidden="true">
-            <div class="modal-dialog">
-                <div class="modal-content">
-                    <div class="modal-header">
-                        <h4 class="modal-title" id="myModalLabel">削除確認画面</h4>
-                    </div>
-                    <div class="modal-body">
-                        <label>データを削除しますか？</label>
-                    </div>
-                    <div class="modal-footer">
-                        <button type="button" class="btn btn-default" data-dismiss="modal">閉じる</button>
-                        <button type="button" class="btn btn-danger">削除</button>
-                    </div>
+        <div class="modal-dialog">
+            <div class="modal-content">
+                <div class="modal-header">
+                    <h4 class="modal-title" id="myModalLabel">削除確認画面</h4>
+                </div>
+                <div class="modal-body">
+                    <label>データを削除しますか？</label>
+                </div>
+                <div class="modal-footer">
+                    <button type="button" class="btn btn-default" data-dismiss="modal">閉じる</button>
+                    <form action="/post/{{ post.id }}/delete" method="POST">
+                        <button type="submit" class="btn btn-danger">削除</button>
+                    </form>
                 </div>
             </div>
-        </div> -->
+        </div>
+    </div> -->
 
-    <div class="d-flex mb-5">
-        <div class="flex-shrink-0">
-            <div class="bg-secondary text-white rounded-circle d-flex align-items-center justify-content-center" 
+    <div class="d-flex mb-3">
+        <div class="flex-shrink-0 mx-2">
+            <div class="bg-primary text-white rounded-circle d-flex align-items-center justify-content-center" 
                  style="width: 40px; height: 40px;">
                 {{ post.user|first|upper }}
             </div>
         </div>
         <div class="flex-grow-1 ms-3">
             <div class="d-flex align-items-baseline gap-2 mb-1">
-                <h5 class="mb-0 fw-bold">{{ post.user }}</h5>
-                <small class="text-muted">{{ post.date }}</small>
+                <h5 class="mt-2 mb-0 fw-bold">{{ post.user }}</h5>
+                <small class="text-muted ml-1">{{ post.date }}</small>
             </div>
             <div class="bg-light p-3 rounded border">
                 <h4 class="mb-2">{{ post.title }}</h4>
@@ -51,31 +58,39 @@
         {% if post.replies %}
             {% for reply in post.replies %}
             <div class="d-flex mb-3">
-                <div class="flex-shrink-0">
-                <div class="bg-primary text-white rounded-circle d-flex align-items-center justify-content-center" style="width: 36px; height: 36px;">
-                        {{ reply.name|first|upper }}
-                    </div>
+                <div class="flex-shrink-0 mx-2">
+                    {% if is_author %}
+                        <div class="bg-secondary text-white rounded-circle d-flex align-items-center justify-content-center" style="width: 36px; height: 36px;">
+                            {{ reply.name|first|upper }}
+                        </div>
+                    {% else %}
+                        <div class="bg-primary text-white rounded-circle d-flex align-items-center justify-content-center" style="width: 36px; height: 36px;">
+                            {{ reply.name|first|upper }}
+                        </div>
+                    {% endif %}
                 </div>
                 <div class="flex-grow-1 ms-3">
                 <div class="d-flex align-items-baseline gap-2 mb-1">
-                    <span class="fw-bold">{{ reply.name }}</span>
-                    <small class="text-muted">{{ reply.date }}</small>
+                    <div class="fw-bold mt-2">{{ reply.name }}</div>
+                    <small class="text-muted ml-1">{{ reply.date }}</small>
                     </div>
                 <p class="mb-0">{{ reply.body }}</p>
                 </div>
             </div>
             {% endfor %}
         {% else %}
+            <div class="text-muted mb-4">返信はまだありません</div>
+            <div style="margin-bottom: 3.8rem;"></div>
         {% endif %}
-        <div class="text-muted small mb-4">返信はまだありません</div>
-        <div class="alert alert-secondary">返信はまだありません</div>
 
-    <div class="mt-5 p-3 border rounded bg-white shadow-sm">
-        <h6 class="mb-2">新しい返信を投稿</h6>
+    <div class="mt-4 p-3 border rounded bg-white shadow-sm">
+        <h6 class="mb-3">新しい返信を投稿</h6>
             <form action="/post/{{ post.id }}" method="POST">
+                {% if not is_author %}
                 <div class="mb-2">
                     <input type="text" name="name" class="form-control form-control-sm" placeholder="表示名" required>
                 </div>
+                {% endif %}
             <div class="mb-3"> 
                 <textarea name="body" rows="3" class="form-control" placeholder="メッセージを入力..." required></textarea> 
                 </div>
