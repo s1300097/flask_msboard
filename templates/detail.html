@@ -57,7 +57,7 @@
             {% for reply in post.replies %}
             <div class="d-flex mb-3">
                 <div class="flex-shrink-0 mx-2">
-                    {% if reply.name == post.user %}
+                    {% if reply.name == post.user and post.user != "匿名" %}
                         <div class="bg-primary text-white rounded-circle d-flex align-items-center justify-content-center" style="width: 36px; height: 36px;">
                             {{ reply.name|first|upper }}
                         </div>
@@ -86,7 +86,7 @@
             <form action="/post/{{ post.id }}" method="POST">
                 {% if not is_author %}
                 <div class="mb-2">
-                    <input type="text" name="name" class="form-control form-control-sm" placeholder="表示名" required>
+                    <input type="text" name="name" class="form-control form-control-sm" placeholder="表示名">
                 </div>
                 {% endif %}
             <div class="mb-3"> 

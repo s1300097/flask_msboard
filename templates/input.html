@@ -1,21 +1,29 @@
 {% extends 'base.html' %}
 
 {% block body %}
+<div class="container my-5" style="max-width: 600px;">
+    <div class="mb-2">
+        <a href="/" class="text-decoration-none text-muted"> <i class="bi bi-arrow-left"></i> ← キャンセル（投稿一覧へ戻る） </a>
+    </div>
+    <div class="border p-3">
+        <h4>投稿を作成</h4>
 <label class="form">
     <form action="/" method="POST">
         <div>
-            <label for="user">Name</label>
+            <label for="user">表示名</label>
             <input type="txt" name="user">
         </div>
         <div>
-            <label for="title">Title</label>
+            <label for="title">タイトル</label>
             <input type="text" name="title">
         </div>
         <div>
-            <label for="detail">Detail</label>
+            <label for="detail">詳細</label>
             <input type="text" name="detail">
         </div>
         <input type="submit" value="Post">
     </form>
 </label>
+</div>
+</div>
 {% endblock %}

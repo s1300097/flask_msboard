@@ -8,8 +8,11 @@ app = Flask(__name__)
 
 # 入力してもらう列４つ定義（名前、題名、内容、入力があった時点の日付）、リスト型
 class Post:
-    def __init__(self, id:int, user:str, title:str, detail:str):
-        self.id = id
+    __id_num = 0
+
+    def __init__(self, user:str, title:str, detail:str):
+        Post.__id_num += 1
+        self.id = Post.__id_num
         self.user = user.strip() if user else '匿名'
         self.title = title.strip()
         self.detail = detail.strip()
@@ -25,9 +28,8 @@ class Post:
             'date': self.date,
             'replies': self.replies
         }
-posts = []
-
-next_id = 1
+    
+posts = [Post("Taro", "Bootstrap", "this course shows you how to create CSS classes from a beginner's level. It starts off with basic HTML declarations, properties, values, and how to include a CSS style sheet with your HTML code. For those of you who are new to CSS and HTML, we show you step-by-step how to create a CSS file and include it in your HTML code, even if you use a cloud server for your hosting.")]
 
 # Get時とPost時の分岐
 @app.route('/', methods=['GET', 'POST'])
@@ -42,10 +44,8 @@ def index():
         detail = request.form.get('detail')
 
         if title and detail:
-            global next_id
-            new_post = Post(id=next_id, user=user, title=title, detail=detail)
+            new_post = Post(user=user, title=title, detail=detail)
             posts.append(new_post)
-            next_id += 1
             return redirect('/')
 
 @app.route('/input')
@@ -66,7 +66,7 @@ def detail(post_id):
     if request.method == 'GET':
         return render_template("detail.html", post=post)
     else:
-        name = request.form.get("name")
+        name = request.form.get("name") if name else '匿名'
         body = request.form.get("body")
         date = datetime.now().strftime('%Y-%m-%d %H:%M')
 
@@ -110,7 +110,7 @@ def edit(post_id):
             post.user = user.strip() if user else '匿名'
             post.title = title.strip()
             post.detail = detail.strip()
-            return redirect('/')
+            return redirect("/post/" + str(p.id))
 
 
 if __name__ == "__main__":
