@@ -33,7 +33,7 @@ next_id = 1
 @app.route('/', methods=['GET', 'POST'])
 def index():
     if request.method == 'GET':
-        post_list = [post.to_dict() for post in reversed(posts)]
+        post_list = [post.to_dict() for post in posts]
         return render_template('index.html', posts=post_list, datetime=datetime)
 
     else:
