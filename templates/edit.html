@@ -12,27 +12,24 @@
 
 <div class="border p-3">
 <h4>投稿を編集</h4>
-<div class="form py-2">
+<div class="form pt-2">
     <form action="/edit/{{ post.id }}" method='POST'>
-        <p>
-            <label for="user">表示名
-                <input type="text" name="user" value={{ post.user }} required>
-            </label>
-        </p>
+        <div>
+            <label for="user" class="form-label">表示名</label>
+            <input type="text" name="user" class="form-control mb-2" value={{ post.user }} required>
+        </div>
         
-        <p>
-            <label for="title">タイトル
-                <input type="text" name="title" value={{ post.title }} required>
-            </label>
-        </p>
+        <div>
+            <label for="title" class="form-label">タイトル</label>
+            <input type="text" name="title" class="form-control mb-2" value={{ post.title }} required>
+        </div>
         
-        <p>
-            <label for="detail">詳細
-                <textarea type="text" name="detail" required>{{ post.detail }}</textarea>
-            </label>
-        </p>
+        <div>
+            <label for="detail" class="form-label">詳細</label>
+            <textarea type="text" name="detail" class="form-control mb-2" rows="3" required>{{ post.detail }}</textarea>
+        </div>
 
-        <button type="submit" class="btn btn-primary px-4"> 投稿 </button>
+        <button type="submit" class="btn btn-primary px-4 mt-3"> 投稿 </button>
     </form>
 </div>
 </div>

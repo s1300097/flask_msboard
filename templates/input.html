@@ -7,23 +7,23 @@
     </div>
     <div class="border p-3">
         <h4>投稿を作成</h4>
-<label class="form">
+<div class="form pt-2">
     <form action="/" method="POST">
         <div>
-            <label for="user">表示名</label>
-            <input type="txt" name="user">
+            <label for="user" class="form-label">表示名</label>
+            <input type="text" name="user" class="form-control mb-2">
         </div>
         <div>
-            <label for="title">タイトル</label>
-            <input type="text" name="title">
+            <label for="title" class="form-label">タイトル</label>
+            <input type="text" name="title" class="form-control mb-2">
         </div>
         <div>
-            <label for="detail">詳細</label>
-            <input type="text" name="detail">
+            <label for="detail" class="form-label">詳細</label>
+            <textarea type="text" name="detail" class="form-control mb-2" rows="3"></textarea>
         </div>
-        <input type="submit" value="Post">
+        <button type="submit" class="btn btn-primary px-4 mt-3"> 投稿 </button>
     </form>
-</label>
+</div>
 </div>
 </div>
 {% endblock %}
