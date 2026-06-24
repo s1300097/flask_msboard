@@ -1,5 +1,8 @@
 {% extends 'base.html' %}
 
+{% block head %}
+Top
+{% endblock %}
 {% block body %}
 <style>
     .btn-post-fixed:hover {
@@ -14,7 +17,7 @@
     }
 </style>
 
-<div class="container fixed-button-wrapper mt-3">
+<div class="container fixed-button-wrapper mt-3" style="max-width: 1000px;">
     <h2>掲示板</h2>
     <hr class="py-2">
     <div class="list-group">
