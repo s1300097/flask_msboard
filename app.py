@@ -19,7 +19,7 @@ class Post:
             'user': self.user,
             'title': self.title,
             'detail': self.detail,
-            'date': self.date.strftime('%Y-%m-%d %H:%M'),
+            'date': self.date,
             'replies': self.replies
         }
 posts = []
@@ -78,7 +78,14 @@ def delete():
 
 @app.route("/edit/<int:post_id>", methods=['GET', 'POST'])
 def edit(post_id):
-    post = Post.query.get(id)
+    post = None
+    for p in posts:
+        if p.id == post_id:
+            post = p
+            break
+    if post is None:
+        return redirect('/')
+        
     if request.method == 'GET':
         return render_template('edit.html', post=post)
     else:
