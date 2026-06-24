@@ -1,5 +1,8 @@
 from flask import Flask, render_template, request, redirect
 from datetime import datetime
+import locale
+
+locale.setlocale(locale.LC_TIME, 'ja_JP.UTF-8')
 
 app = Flask(__name__)
 
@@ -31,7 +34,7 @@ next_id = 1
 def index():
     if request.method == 'GET':
         post_list = [post.to_dict() for post in reversed(posts)]
-        return post_list
+        return render_template('index.html', posts=post_list, datetime=datetime)
 
     else:
         user = request.form.get('user')

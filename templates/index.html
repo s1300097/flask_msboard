@@ -1,5 +1,45 @@
 {% extends 'base.html' %}
 
 {% block body %}
-<!-- 投稿一覧を表示 -->
+<style>
+    .btn-post-fixed:hover {
+        width: 150px !important;
+        /* 広がる幅 */
+        border-radius: 30px !important;
+        /* 丸みを維持 */
+    }
+
+    .btn-post-fixed:hover .text {
+        display: inline !important;
+    }
+</style>
+
+<div class="container fixed-button-wrapper mt-3">
+    <h2>掲示板</h2>
+    <hr class="py-2">
+    <div class="list-group">
+        {% for post in posts %}
+        <div class="list-group-item border-0 border-bottom p-2">
+            <div class="d-flex align-items-baseline">
+                <span class="fw-bold">{{ loop.index }}</span>
+                <span class="fw-bold ml-2" style="color: #157347;">: {{ post.user }}</span>
+                <span class="text-secondary ml-1">: {{ datetime.strptime(post.date, '%Y-%m-%d
+                    %H:%M').strftime('%Y/%m/%d(%a) %H:%M') }}</span>
+                <span class="text-secondary small ml-1">ID:{{ post.user_id }}</span>
+            </div>
+
+            <div class="mt-1 ps-4">
+                <h5 class="mb-1 fw-bold text-truncate col-8 col-md-6 col-lg-5">{{ post.title }}</h5>
+                <p class="mb-0 text-dark text-truncate col-md-9 col-lg-7">{{ post.detail }}</p>
+            </div>
+        </div>
+        {% endfor %}
+    </div>
+    <a href="/input" class="btn btn-primary shadow d-flex align-items-center justify-content-center btn-post-fixed col-md-8 col-lg-8"
+        style="width: 60px; height: 60px; position: fixed; bottom: 30px; right: 30px; z-index: 1000; border-radius: 50%; overflow: hidden; transition: all 0.3s ease; text-decoration: none; color: white; padding: 0;">
+        <span class="icon" style="font-size: 24px; font-weight: bold;">+</span>
+        <span class="text"
+            style="display: none; margin-left: 8px; white-space: nowrap; font-weight: bold;">投稿する</span>
+    </a>
+</div>
 {% endblock %}
