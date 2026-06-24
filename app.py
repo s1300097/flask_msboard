@@ -6,7 +6,6 @@ locale.setlocale(locale.LC_TIME, 'ja_JP.UTF-8')
 
 app = Flask(__name__)
 
-# 入力してもらう列４つ定義（名前、題名、内容、入力があった時点の日付）、リスト型
 class Post:
     __id_num = 0
 
@@ -66,12 +65,13 @@ def detail(post_id):
     if request.method == 'GET':
         return render_template("detail.html", post=post)
     else:
-        name = request.form.get("name") if name else '匿名'
+        name = request.form.get("name")
         body = request.form.get("body")
         date = datetime.now().strftime('%Y-%m-%d %H:%M')
 
-        post.replies.append({"name": name, "body": body, "date": date})
-        return redirect("/post/" + str(p.id))
+        if body:
+            post.replies.append({"name": name if name else '匿名', "body": body, "date": date})
+            return redirect(f"/post/{post_id}")
 
 
 @app.route("/post/<int:post_id>/delete", methods=['POST'])
@@ -110,7 +110,7 @@ def edit(post_id):
             post.user = user.strip() if user else '匿名'
             post.title = title.strip()
             post.detail = detail.strip()
-            return redirect("/post/" + str(p.id))
+            return redirect(f"/post/{post_id}")
 
 
 if __name__ == "__main__":
