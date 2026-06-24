@@ -27,19 +27,24 @@
                     %H:%M').strftime('%Y/%m/%d(%a) %H:%M') }}</span>
                 <span class="text-secondary small ml-1">ID:{{ post.user_id }}</span>
             </div>
-
+            <a href="/post/{{ post.id }}" class="stretched-link text-decoration-none text-dark">
             <div class="mt-1 ps-4">
                 <h5 class="mb-1 fw-bold text-truncate col-8 col-md-6 col-lg-5">{{ post.title }}</h5>
                 <p class="mb-0 text-dark text-truncate col-md-9 col-lg-7">{{ post.detail }}</p>
             </div>
+            </a>
         </div>
         {% endfor %}
     </div>
-    <a href="/input" class="btn btn-primary shadow d-flex align-items-center justify-content-center btn-post-fixed col-md-8 col-lg-8"
-        style="width: 60px; height: 60px; position: fixed; bottom: 30px; right: 30px; z-index: 1000; border-radius: 50%; overflow: hidden; transition: all 0.3s ease; text-decoration: none; color: white; padding: 0;">
-        <span class="icon" style="font-size: 24px; font-weight: bold;">+</span>
-        <span class="text"
+    <div class="position-fixed" style="bottom: 30px; left: 50%; transform: translateX(-50%); z-index: 1000; width: 100%; max-width: 1140px; pointer-events: none;">
+    <div class="d-flex justify-content-end" style="padding-right: 30px;">
+        <a href="/input" class="btn btn-primary shadow d-flex align-items-center justify-content-center btn-post-fixed"
+            style="width: 60px; height: 60px; pointer-events: auto; border-radius: 50%; overflow: hidden; transition: all 0.3s ease; text-decoration: none; color: white; padding: 0;">
+            <span class="icon" style="font-size: 24px; font-weight: bold;">+</span>
+            <span class="text" 
             style="display: none; margin-left: 8px; white-space: nowrap; font-weight: bold;">投稿する</span>
-    </a>
+        </a>
+    </div>
+</div>
 </div>
 {% endblock %}
