@@ -13,7 +13,7 @@ class Post:
         self.user = user.strip() if user else '匿名'
         self.title = title.strip()
         self.detail = detail.strip()
-        self.date = datetime.now()
+        self.date = datetime.now().strftime('%Y-%m-%d %H:%M')
         self.replies = []
 
     def to_dict(self):
@@ -22,7 +22,7 @@ class Post:
             'user': self.user,
             'title': self.title,
             'detail': self.detail,
-            'date': self.date.strftime('%Y-%m-%d %H:%M'),
+            'date': self.date,
             'replies': self.replies
         }
 posts = []
@@ -75,13 +75,42 @@ def detail(post_id):
 
 
 @app.route("/post/<int:post_id>/delete", methods=['POST'])
-def delete():
-    pass
+def delete(post_id):
+    post = None
+    for p in posts:
+        if p.id == post_id:
+            post = p
+            break
+    if post is None:
+        return redirect('/')
+
+    posts.remove(post)
+
+    return redirect('/')
 
 
 @app.route("/edit/<int:post_id>", methods=['GET', 'POST'])
-def edit():
-    pass
+def edit(post_id):
+    post = None
+    for p in posts:
+        if p.id == post_id:
+            post = p
+            break
+    if post is None:
+        return redirect('/')
+
+    if request.method == 'GET':
+        return render_template('edit.html', post=post)
+    else:
+        user = request.form.get('user')
+        title = request.form.get('title')
+        detail = request.form.get('detail')
+
+        if title and detail:
+            post.user = user.strip() if user else '匿名'
+            post.title = title.strip()
+            post.detail = detail.strip()
+            return redirect('/')
 
 
 if __name__ == "__main__":

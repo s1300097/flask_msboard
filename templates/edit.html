@@ -1,0 +1,40 @@
+{% extends 'base.html' %}
+
+{% block body %}
+<div>
+    <p>
+        <a href="/" class="text-decoration-none text-muted"> <i class="bi bi-arrow-left"></i> ← 投稿一覧へ戻る </a>
+    </p>
+</div>
+
+<div>
+    <p>
+        <a href="/post/{{ post.id }}" class="text-decoration-none text-muted"> <i class="bi bi-arrow-left"></i> ← この投稿の詳細へ戻る </a>
+    </p>
+</div>
+
+<h4>投稿を編集</h4>
+<div class="form">
+    <form action="/edit/{{ post.id }}" method='POST'>
+        <p>
+            <label for="user">表示名
+                <input type="text" name="user" value={{ post.user }} required>
+            </label>
+        </p>
+        
+        <p>
+            <label for="title">タイトル
+                <input type="text" name="title" value={{ post.title }} required>
+            </label>
+        </p>
+        
+        <p>
+            <label for="detail">詳細
+                <input type="text" name="detail" value={{ post.detail }} required>
+            </label>
+        </p>
+
+        <button type="submit" class="btn btn-primary px-4"> 投稿 </button>
+    </form>
+</div>
+{% endblock %}
