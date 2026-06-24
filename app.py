@@ -1,10 +1,11 @@
-from flask import Flask, render_template, request, redirect
+from flask import Flask, render_template, request, redirect, flash
 from datetime import datetime
 import locale
 
 locale.setlocale(locale.LC_TIME, 'ja_JP.UTF-8')
 
 app = Flask(__name__)
+app.secret_key = 'hoge'
 
 class Post:
     __id_num = 0
@@ -45,6 +46,7 @@ def index():
         if title and detail:
             new_post = Post(user=user, title=title, detail=detail)
             posts.append(new_post)
+            flash('投稿しました。')
             return redirect('/')
 
 @app.route('/input')
@@ -85,6 +87,7 @@ def delete(post_id):
         return redirect('/')
 
     posts.remove(post)
+    flash('投稿を削除しました。')
 
     return redirect('/')
 
@@ -110,6 +113,7 @@ def edit(post_id):
             post.user = user.strip() if user else '匿名'
             post.title = title.strip()
             post.detail = detail.strip()
+            flash('投稿を編集しました。')
             return redirect(f"/post/{post_id}")
 
 
