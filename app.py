@@ -107,7 +107,7 @@ def edit(post_id):
             post.user = user.strip() if user else '匿名'
             post.title = title.strip()
             post.detail = detail.strip()
-            return redirect('/')
+            return redirect(f'/post/{post_id}')
 
 
 if __name__ == "__main__":
