@@ -19,8 +19,13 @@ with app.app_context():
 @app.route('/', methods=['GET', 'POST'])
 def index():
     if request.method == 'GET':
-        posts = Post.query.all()
-        return render_template('index.html', posts=posts, datetime=datetime)
+        page = request.args.get('page', 1, type=int)
+        per_page = 5
+        pagination = Post.query.order_by(Post.date.desc()).paginate(
+            page=page, per_page=per_page, error_out=False
+        )
+        posts = pagination.items
+        return render_template('index.html', posts=posts, pagination=pagination)
     else:
         user = request.form.get('user')
         title = request.form.get('title')
