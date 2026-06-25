@@ -32,4 +32,14 @@ post
         </div>
     </div>
 </div>
+
+<!-- 二重送信防止 -->
+<script>    
+   document.getElementById('postform').addEventListener('submit', function(){
+        const btn = document.getElementById('submitBtn');
+        btn.disabled = true;
+        btn.innerHTML = '投稿中...';
+   })
+</script>
+
 {% endblock %}
