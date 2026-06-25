@@ -27,8 +27,7 @@ Top
             <div class="d-flex align-items-baseline">
                 <span class="fw-bold">{{ loop.index }}</span>
                 <span class="fw-bold ml-2" style="color: #157347;">: {{ post.user }}</span>
-                <span class="text-secondary ml-1">: {{ datetime.strptime(post.date, '%Y-%m-%d
-                    %H:%M').strftime('%Y/%m/%d(%a) %H:%M') }}</span>
+                <span class="text-secondary ml-1">: {{ post.date.strftime('%Y/%m/%d(%a) %H:%M') }}</span>
                 <span class="text-secondary small ml-1">ID:{{ post.user_id }}</span>
             </div>
             <a href="/post/{{ post.id }}" class="stretched-link text-decoration-none text-dark">

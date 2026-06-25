@@ -1,4 +1,5 @@
 from flask import Flask, render_template, request, redirect, flash
+from models import db, Post, Reply
 from datetime import datetime
 import locale
 
@@ -6,25 +7,19 @@ locale.setlocale(locale.LC_TIME, 'ja_JP.UTF-8')
 
 app = Flask(__name__)
 app.secret_key = 'hoge'
+app.config['SQLALCHEMY_DATABASE_URI'] = 'sqlite:///bulletin.db'
+db.init_app(app)
 
-class Post:
-    __id_num = 0
+# アプリ起動時にテーブル作成
+with app.app_context():
+    db.create_all()
 
-    def __init__(self, user:str, title:str, detail:str):
-        Post.__id_num += 1
-        self.id = Post.__id_num
-        self.user = user.strip() if user else '匿名'
-        self.title = title.strip()
-        self.detail = detail.strip()
-        self.date = datetime.now().strftime('%Y-%m-%d %H:%M')
-        self.replies = []
-    
-posts = [Post("Taro", "Bootstrap", "this course shows you how to create CSS classes from a beginner's level. It starts off with basic HTML declarations, properties, values, and how to include a CSS style sheet with your HTML code. For those of you who are new to CSS and HTML, we show you step-by-step how to create a CSS file and include it in your HTML code, even if you use a cloud server for your hosting.")]
 
 # Get時とPost時の分岐
 @app.route('/', methods=['GET', 'POST'])
 def index():
     if request.method == 'GET':
+        posts = Post.query.all()
         return render_template('index.html', posts=posts, datetime=datetime)
     else:
         user = request.form.get('user')
@@ -33,7 +28,8 @@ def index():
 
         if title and detail:
             new_post = Post(user=user, title=title, detail=detail)
-            posts.append(new_post)
+            db.session.add(new_post)
+            db.session.commit()
             flash('投稿しました。')
             return redirect('/')
 
@@ -45,38 +41,28 @@ def input():
     
 @app.route("/post/<int:post_id>", methods=['GET', 'POST'])
 def detail(post_id):
-    post = None
-    for p in posts:
-        if p.id == post_id:
-            post = p
-            break
-    if post is None:
-        return redirect('/')
+    post = Post.query.get_or_404(post_id)
     
     if request.method == 'GET':
         return render_template("detail.html", post=post)
     else:
-        name = request.form.get("name")
+        name = request.form.get("name") or '匿名'
         body = request.form.get("body")
-        date = datetime.now().strftime('%Y-%m-%d %H:%M')
 
         if body:
-            post.replies.append({"name": name if name else '匿名', "body": body, "date": date})
+            new_reply = Reply(post_id=post.id, name=name, body=body)
+            db.session.add(new_reply)
+            db.session.commit()
             flash('返信を投稿しました。')
             return redirect(f"/post/{post_id}")
 
 
 @app.route("/post/<int:post_id>/delete", methods=['POST'])
 def delete(post_id):
-    post = None
-    for p in posts:
-        if p.id == post_id:
-            post = p
-            break
-    if post is None:
-        return redirect('/')
+    post = Post.query.get_or_404(post_id)
 
-    posts.remove(post)
+    db.session.delete(post)
+    db.session.commit()
     flash('投稿を削除しました。')
 
     return redirect('/')
@@ -84,27 +70,26 @@ def delete(post_id):
 
 @app.route("/edit/<int:post_id>", methods=['GET', 'POST'])
 def edit(post_id):
-    post = None
-    for p in posts:
-        if p.id == post_id:
-            post = p
-            break
-    if post is None:
-        return redirect('/')
+    post = Post.query.get_or_404(post_id)
 
     if request.method == 'GET':
         return render_template('edit.html', post=post)
     else:
-        user = request.form.get('user')
+        post.user = request.form.get('user') or '匿名'
         title = request.form.get('title')
         detail = request.form.get('detail')
 
         if title and detail:
-            post.user = user.strip() if user else '匿名'
-            post.title = title.strip()
-            post.detail = detail.strip()
+            post.title = title
+            post.detail = detail
+            db.session.commit()
             flash('投稿を編集しました。')
             return redirect(f"/post/{post_id}")
+
+# 404エラーが発生したときにこの関数が呼ばれる
+@app.errorhandler(404)
+def page_not_found(e):
+    return render_template('404.html'), 404
 
 
 if __name__ == "__main__":

@@ -45,7 +45,7 @@ detail
         <div class="flex-grow-1 ms-3">
             <div class="d-flex align-items-baseline gap-2 mb-1">
                 <h5 class="mt-2 mb-0 fw-bold">{{ post.user }}</h5>
-                <small class="text-muted ml-1">{{ post.date }}</small>
+                <small class="text-muted ml-1">{{ post.date.strftime('%Y-%m-%d %H:%M') }}</small>
             </div>
             <div class="bg-light p-3 rounded border">
                 <h4 class="mb-2">{{ post.title }}</h4>
@@ -74,7 +74,7 @@ detail
                 <div class="flex-grow-1 ms-3">
                 <div class="d-flex align-items-baseline gap-2 mb-1">
                     <div class="fw-bold mt-2">{{ reply.name }}</div>
-                    <small class="text-muted ml-1">{{ reply.date }}</small>
+                    <small class="text-muted ml-1">{{ reply.date.strftime('%Y-%m-%d %H:%M') }}</small>
                     </div>
                 <p class="mb-0">{{ reply.body }}</p>
                 </div>

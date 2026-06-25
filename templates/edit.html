@@ -19,12 +19,12 @@ edit
     <form action="/edit/{{ post.id }}" method='POST'>
         <div>
             <label for="user" class="form-label">表示名</label>
-            <input type="text" name="user" class="form-control mb-2" value={{ post.user }}>
+            <input type="text" name="user" class="form-control mb-2" value="{{ post.user }}">
         </div>
         
         <div>
             <label for="title" class="form-label">タイトル</label>
-            <input type="text" name="title" class="form-control mb-2" value={{ post.title }} required>
+            <input type="text" name="title" class="form-control mb-2" value="{{ post.title }}" required>
         </div>
         
         <div>
