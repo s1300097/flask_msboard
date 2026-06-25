@@ -1,8 +1,9 @@
 {% extends 'base.html' %}
 
-{% block head %}
+{% block title %}
 Top
 {% endblock %}
+
 {% block body %}
 <style>
     .btn-post-fixed:hover {
@@ -40,14 +41,14 @@ Top
         {% endfor %}
     </div>
     <div class="position-fixed" style="bottom: 30px; left: 50%; transform: translateX(-50%); z-index: 1000; width: 100%; max-width: 1140px; pointer-events: none;">
-    <div class="d-flex justify-content-end" style="padding-right: 30px;">
-        <a href="/input" class="btn btn-primary shadow d-flex align-items-center justify-content-center btn-post-fixed"
-            style="width: 60px; height: 60px; pointer-events: auto; border-radius: 50%; overflow: hidden; transition: all 0.3s ease; text-decoration: none; color: white; padding: 0;">
-            <span class="icon" style="font-size: 24px; font-weight: bold;">+</span>
-            <span class="text" 
-            style="display: none; margin-left: 8px; white-space: nowrap; font-weight: bold;">投稿する</span>
-        </a>
+        <div class="d-flex justify-content-end" style="padding-right: 30px;">
+            <a href="/input" class="btn btn-primary shadow d-flex align-items-center justify-content-center btn-post-fixed"
+                style="width: 60px; height: 60px; pointer-events: auto; border-radius: 50%; overflow: hidden; transition: all 0.3s ease; text-decoration: none; color: white; padding: 0;">
+                <span class="icon" style="font-size: 24px; font-weight: bold;">+</span>
+                <span class="text" 
+                style="display: none; margin-left: 8px; white-space: nowrap; font-weight: bold;">投稿する</span>
+            </a>
+        </div>
     </div>
-</div>
 </div>
 {% endblock %}

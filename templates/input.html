@@ -1,8 +1,9 @@
 {% extends 'base.html' %}
 
-{% block head %}
+{% block title %}
 post
 {% endblock %}
+
 {% block body %}
 <div class="container my-5" style="max-width: 600px;">
     <div class="mb-2">
@@ -10,23 +11,23 @@ post
     </div>
     <div class="border p-3">
         <h4>投稿を作成</h4>
-<div class="form pt-2">
-    <form action="/" method="POST">
-        <div>
-            <label for="user" class="form-label">表示名</label>
-            <input type="text" name="user" class="form-control mb-2">
+        <div class="form pt-2">
+            <form action="/" method="POST">
+                <div>
+                    <label for="user" class="form-label">表示名</label>
+                    <input type="text" name="user" class="form-control mb-2">
+                </div>
+                <div>
+                    <label for="title" class="form-label">タイトル</label>
+                    <input type="text" name="title" class="form-control mb-2" required>
+                </div>
+                <div>
+                    <label for="detail" class="form-label">詳細</label>
+                    <textarea type="text" name="detail" class="form-control mb-2" rows="3" required></textarea>
+                </div>
+                <button type="submit" class="btn btn-primary px-4 mt-3"> 投稿 </button>
+            </form>
         </div>
-        <div>
-            <label for="title" class="form-label">タイトル</label>
-            <input type="text" name="title" class="form-control mb-2" required>
-        </div>
-        <div>
-            <label for="detail" class="form-label">詳細</label>
-            <textarea type="text" name="detail" class="form-control mb-2" rows="3" required></textarea>
-        </div>
-        <button type="submit" class="btn btn-primary px-4 mt-3"> 投稿 </button>
-    </form>
-</div>
-</div>
+    </div>
 </div>
 {% endblock %}

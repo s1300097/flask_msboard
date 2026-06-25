@@ -4,8 +4,9 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Message Board -{% block head %}{% endblock %}</title>
+    <title>Message Board -{% block title %}{% endblock %}</title>
     <link rel="stylesheet" href="https://stackpath.bootstrapcdn.com/bootstrap/4.1.3/css/bootstrap.min.css" integrity="sha384-MCw98/SFnGE8fJT3GXwEOngsV7Zt27NXFoaoApmYm81iuXoPkFOJwJ8ERdknLPMO" crossorigin="anonymous">
+    {% block head %}{% endblock %}
 </head>
 
 <body>
@@ -22,14 +23,22 @@
     <!-- ドロップダウンメニュー、ツールチップ、ポップオーバーなど、「ある要素の近くに別の要素を正確に表示する」仕組み -->
     <!-- <script src="https://cdnjs.cloudflare.com/ajax/libs/popper.js/1.14.3/umd/popper.min.js" integrity="sha384-ZMP7rVo3mIykV+2+9J3UJ46jBk0WLaUAdn689aCwoqbBJiSnjAK/l8WvCWPIPm49" crossorigin="anonymous"></script> -->
     <script src="https://stackpath.bootstrapcdn.com/bootstrap/4.1.3/js/bootstrap.min.js" integrity="sha384-ChfqqxuZUCnJSK3+MXmPNIyE6ZbWh2IMqE241rYiqJxyMiZ6OW/JmZQ5stwEULTy" crossorigin="anonymous"></script>
+    <script>
+        // 数秒後にflash message を非表示にする処理
+        setTimeout(function() {
+            var alerts = document.querySelectorAll('.alert');
+            alerts.forEach(function(alert) {
+                // Bootstrapのクラスで透明度を調整して消す
+            alert.classList.add('fade');
+            alert.classList.remove('show');
+
+            // アニメーションが終わる少し後に完全にDOMから消す（オプション）
+            setTimeout(function() {
+                alert.style.display = 'none';
+                }, 270);
+            });
+        }, 2700);
+    </script>
 </body>
-<script>
-    // 3秒後にflash message を非表示にする処理
-    setTimeout(function() {
-        var alerts = document.querySelectorAll('.alert');
-        alerts.forEach(function(alert) {
-            alert.style.display = 'none';
-        });
-    }, 3000);
-</script>
+
 </html>

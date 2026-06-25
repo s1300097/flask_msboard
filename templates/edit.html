@@ -1,16 +1,16 @@
 {% extends 'base.html' %}
 
-{% block head %}
+{% block title %}
 edit
 {% endblock %}
 {% block body %}
 <div class="container my-5" style="max-width: 600px;">
 <div class="mb-2">
-    <a href="/" class="text-decoration-none text-muted"> <i class="bi bi-arrow-left"></i> ← 投稿一覧へ戻る </a>
+        <a href="/" class="text-decoration-none text-muted"> <i class="bi bi-arrow-left"></i> ← 投稿一覧へ戻る </a>
 </div>
 
 <div class="mb-2">
-    <a href="/post/{{ post.id }}" class="text-decoration-none text-muted"> <i class="bi bi-arrow-left"></i> ← この投稿の詳細へ戻る </a>
+        <a href="/post/{{ post.id }}" class="text-decoration-none text-muted"> <i class="bi bi-arrow-left"></i> ← この投稿の詳細へ戻る </a>
 </div>
 
 <div class="border p-3">
@@ -29,10 +29,10 @@ edit
         
         <div>
             <label for="detail" class="form-label">詳細</label>
-            <textarea type="text" name="detail" class="form-control mb-2" rows="3" required>{{ post.detail }}</textarea>
+            <textarea type="text" name="detail" class="form-control mb-4" rows="3" required>{{ post.detail }}</textarea>
         </div>
 
-        <button type="submit" class="btn btn-primary px-4 mt-3"> 投稿 </button>
+        <button type="submit" class="btn btn-primary px-4"> 投稿 </button>
     </form>
 </div>
 </div>

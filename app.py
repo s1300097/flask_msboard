@@ -18,16 +18,6 @@ class Post:
         self.detail = detail.strip()
         self.date = datetime.now().strftime('%Y-%m-%d %H:%M')
         self.replies = []
-
-    def to_dict(self):
-        return {
-            'id': self.id,
-            'user': self.user,
-            'title': self.title,
-            'detail': self.detail,
-            'date': self.date,
-            'replies': self.replies
-        }
     
 posts = [Post("Taro", "Bootstrap", "this course shows you how to create CSS classes from a beginner's level. It starts off with basic HTML declarations, properties, values, and how to include a CSS style sheet with your HTML code. For those of you who are new to CSS and HTML, we show you step-by-step how to create a CSS file and include it in your HTML code, even if you use a cloud server for your hosting.")]
 
@@ -35,9 +25,7 @@ posts = [Post("Taro", "Bootstrap", "this course shows you how to create CSS clas
 @app.route('/', methods=['GET', 'POST'])
 def index():
     if request.method == 'GET':
-        post_list = [post.to_dict() for post in posts]
-        return render_template('index.html', posts=post_list, datetime=datetime)
-
+        return render_template('index.html', posts=posts, datetime=datetime)
     else:
         user = request.form.get('user')
         title = request.form.get('title')
@@ -48,6 +36,7 @@ def index():
             posts.append(new_post)
             flash('投稿しました。')
             return redirect('/')
+
 
 @app.route('/input')
 def input():
@@ -73,6 +62,7 @@ def detail(post_id):
 
         if body:
             post.replies.append({"name": name if name else '匿名', "body": body, "date": date})
+            flash('返信を投稿しました。')
             return redirect(f"/post/{post_id}")
 
 
