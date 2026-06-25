@@ -4,7 +4,7 @@
 
 ### 学習目標
 - **Webの基礎**: HTTPリクエスト(GET/POST)とルーティングの理解。
-- **データ管理**: インメモリ(リスト)を用いたCRUD操作の実践。
+- **データ管理**: インメモリ(リスト)を用いたCRUD操作の実践。その後データベースへ移行。
 - **UI構築**: Jinja2テンプレートを用いた複数画面の構成。
 - **共同開発**: Gitフロー（ブランチ戦略）、PRベースのレビュー、コンフリクト対応の習得。
 
@@ -52,6 +52,10 @@
 ```bash
 source venv/Scripts/activate
 ```
+依存関係のインストール
+```bash
+pip install -r requirement.txt
+```
 
 flask の起動
 ```bash
@@ -72,6 +76,5 @@ deactivate
 - **バリデーションとセキュリティ**: 入力値の検証を強化し、CSRF対策等のセキュリティ要件を組み込みます。
 
 ## その他
-* **技術スタック**: Flask, Jinja2
+* **技術スタック**: Flask, Jinja2, SQLAlchemy
 * **参考資料**: [Flask入門ガイド](https://tech-diary.net/flask-introduction/)
-* **注意**: 本アプリはインメモリデータ管理のため、サーバー再起動で投稿はリセットされます。
