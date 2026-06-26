@@ -39,6 +39,33 @@
             });
         }, 2700);
     </script>
+
+    <!-- 二重送信防止 -->
+    <script>
+        // htmlが全部読み込まれたら実行
+        document.addEventListener('DOMContentLoaded', function(){
+
+            // formを探す
+            const forms = document.querySelectorAll('form');
+
+            // 集めたformを１つずつ処理
+            forms.forEach(function(form){
+
+                // form内の送信ボタンが押されたら実行
+                form.addEventListener('submit', function(){
+
+                    // form内で送信できるボタンを探す
+                    const buttons = form.querySelectorAll('button[type="submit"], input[type="submit"]');
+
+                    // ボタンを１つずつ無効化
+                    buttons.forEach(function(btn){
+                        btn.disabled = true;
+                        btn.innerHTML = '投稿中...';
+                    });
+                });
+            });
+        });
+    </script>
 </body>
 
 </html>
