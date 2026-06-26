@@ -52,9 +52,20 @@
 ```bash
 source venv/Scripts/activate
 ```
+
 依存関係のインストール
 ```bash
 pip install -r requirement.txt
+```
+
+(必要に応じて) db の削除
+```bash
+flask db-reset
+```
+
+テストデータの生成
+```bash
+flask db-seed
 ```
 
 flask の起動
