@@ -23,9 +23,10 @@ Top
     <hr class="py-2">
     <div class="list-group">
         {% for post in posts %}
+        {% set global_index = (pagination.page - 1) * 5 + loop.index %}
         <div class="list-group-item border-0 border-bottom p-2">
             <div class="d-flex align-items-baseline">
-                <span class="fw-bold">{{ loop.index }}</span>
+                <span class="fw-bold">{{ global_index }}</span>
                 <span class="fw-bold ml-2" style="color: #157347;">: {{ post.user }}</span>
                 <span class="text-secondary ml-1">: {{ post.date.strftime('%Y/%m/%d(%a) %H:%M') }}</span>
                 <span class="text-secondary small ml-1">ID:{{ post.user_id }}</span>
