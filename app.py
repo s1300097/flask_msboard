@@ -1,7 +1,9 @@
 from flask import Flask, render_template, request, redirect, flash
 from models import db, Post, Reply
 from datetime import datetime
+from faker import Faker
 import locale
+import uuid
 
 locale.setlocale(locale.LC_TIME, 'ja_JP.UTF-8')
 
@@ -20,7 +22,7 @@ with app.app_context():
 def index():
     if request.method == 'GET':
         page = request.args.get('page', type=int)
-        per_page = 5
+        per_page = 10
 
         if page is None:
             temp_pagination = Post.query.paginate(page=1, per_page=per_page, error_out=False)
@@ -30,7 +32,7 @@ def index():
             page=page, per_page=per_page, error_out=False
         )
         posts = pagination.items
-        return render_template('index.html', posts=posts, pagination=pagination)
+        return render_template('index.html', posts=posts, pagination=pagination, per_page=per_page)
     
     else:
         user = request.form.get('user') or '匿名'
@@ -101,6 +103,33 @@ def edit(post_id):
 @app.errorhandler(404)
 def page_not_found(e):
     return render_template('404.html'), 404
+
+@app.context_processor
+def inject_uuid():
+    return dict(uuid=uuid)
+
+# コマンドにて flask db-seed とすることで db の操作が可能
+@app.cli.command("db-seed")
+def seed_db():
+    fake = Faker('ja_JP')
+    for _ in range(20):
+        p = Post(user=fake.user_name(), title=fake.sentence(), detail=fake.text(), date=fake.date_time())
+        db.session.add(p)
+        
+    fake = Faker()
+    for _ in range(20):
+        p = Post(user=fake.user_name(), title=fake.sentence(), detail=fake.text(), date=fake.date_time())
+        db.session.add(p)
+    db.session.commit()
+    print("ダミーデータの登録が完了しました。")
+
+
+@app.cli.command("db-reset")
+def reset_db():
+    """データベースを全削除して初期化する"""
+    db.drop_all()
+    db.create_all()
+    print("データベースを初期化しました。")
 
 
 if __name__ == "__main__":
