@@ -9,11 +9,13 @@
 　　３-４．投稿の編集方法  
 　　３-５．投稿の削除方法  
 　　３-６．返信の方法  
-- ４．画面サイズ切り替え方法
-- ５．困った時は
+- ４．困った時は
 ## １．このアプリについて
 本アプリは、記事の投稿とその閲覧、投稿ごとの編集・削除・返信機能を有した掲示板アプリです。  
-本アプリは、2026年度「Pythonフレームワーク研修」の一環として、PythonのWebフレームワーク「Flask」の基礎習得と、Gitを用いたチーム開発の実践を目的として開発されました。
+またこの掲示板アプリは、パソコンやスマートフォンなど、様々なデバイスに対応しています。  
+
+
+本アプリは、2026年度「Pythonフレームワーク研修」の一環として、PythonのWebフレームワーク「Flask」の基礎習得と、Gitを用いたチーム開発の実践を目的として開発されました。  
 
 ## ２．事前準備
 本アプリを起動し、使用するためのコマンドの流れは下記の通りです。
@@ -120,23 +122,5 @@ deactivate
 
 <img width="1240" height="655" alt="スクリーンショット-3" src="https://github.com/user-attachments/assets/5d4d057b-40b3-4240-bdf9-ccbed076ae9f" />  
 
-## ４．画面サイズ切り替え方法
-**手順１**  
-　キーボードの**F12キー**を押下します。  
-**手順２**  
-　ブラウザ上に開発者用ツールが表示されます。  
- <img width="1366" height="606" alt="スクリーンショット (11)" src="https://github.com/user-attachments/assets/722b53a4-9a8a-4858-a1de-9c0ff6054bf3" />  
- 
-**手順３**  
-　ツール画面左上にある　<img width="23" height="23" alt="切り替えボタン" src="https://github.com/user-attachments/assets/8482c313-37dd-4535-9515-d1b3f172712b" />　を押下します。  
-<img width="1366" height="606" alt="スクリーンショット (11)-2" src="https://github.com/user-attachments/assets/5aed2aae-fff2-4739-97a0-2cd786c97421" />  
-
-　画面がスマートフォンのサイズに切り替わります。  
-　再度押下するとパソコンのサイズに戻ります。 
-<img width="1366" height="605" alt="スクリーンショット (12)" src="https://github.com/user-attachments/assets/12c5adfb-f24e-4134-bf75-673842041034" />  
-
-　画面左上にある「Dimensions」のドロップダウンリスト（プルダウンリスト）から機種の選択ができます。  
-<img width="1366" height="604" alt="スクリーンショット (13)-2" src="https://github.com/user-attachments/assets/96ecb20d-749a-4a3a-aca4-ed7e2983a1bb" />  
-
-## ５．困った時は
+## ４．困った時は
 本マニュアルを読んでも解決しない場合や、アプリが起動しない、エラーが発生するなどの問題が発生した場合は、GitHub Issuesによる投稿にてご報告ください。
