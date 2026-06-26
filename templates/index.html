@@ -23,13 +23,13 @@ Top
     <hr class="py-2">
     <div class="list-group">
         {% for post in posts %}
-        {% set global_index = (pagination.page - 1) * 5 + loop.index %}
+        {% set global_index = (pagination.page - 1) * per_page + loop.index %}
         <div class="list-group-item border-0 border-bottom p-2">
             <div class="d-flex align-items-baseline">
                 <span class="fw-bold">{{ global_index }}</span>
                 <span class="fw-bold ml-2" style="color: #157347;">: {{ post.user }}</span>
                 <span class="text-secondary ml-1">: {{ post.date.strftime('%Y/%m/%d(%a) %H:%M') }}</span>
-                <span class="text-secondary small ml-1">ID:{{ post.user_id }}</span>
+                <span class="text-secondary small ml-1">ID:{{ uuid.uuid4().hex[:8] }}{# post.user_id #}</span>
             </div>
             <a href="/post/{{ post.id }}" class="stretched-link text-decoration-none text-dark">
             <div class="mt-1 ps-4">
@@ -51,9 +51,12 @@ Top
         </div>
     </div>
     <div class="pagination m-2">
+        {% if pagination.page > 2 %}
+            <a href="{{ url_for('index', page=1) }}">&laquo; 最初へ</a>
+        {% endif %}
         {# 前のページへのリンク #}
         {% if pagination.has_prev %}
-            <a href="{{ url_for('index', page=pagination.prev_num) }}">&laquo; 前へ</a>
+            <a href="{{ url_for('index', page=pagination.prev_num) }}">< 前へ</a>
         {% endif %}
 
         {# 現在のページと総ページ数の表示 #}
@@ -61,7 +64,10 @@ Top
 
         {# 次のページへのリンク #}
         {% if pagination.has_next %}
-            <a href="{{ url_for('index', page=pagination.next_num) }}">次へ &raquo;</a>
+            <a href="{{ url_for('index', page=pagination.next_num) }}">次へ ></a>
+        {% endif %}
+        {% if pagination.page < pagination.pages -1 %}
+            <a href="{{ url_for('index', page=pagination.next_num) }}">最新へ &raquo;</a>
         {% endif %}
     </div>
 </div>
