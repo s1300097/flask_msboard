@@ -99,6 +99,36 @@ def edit(post_id):
             flash('投稿を編集しました。')
             return redirect(f"/post/{post_id}")
 
+
+@app.route("/post/<int:post_id>/reply/<int:reply_id>/edit", methods=['GET', 'POST'])
+def edit_reply(post_id, reply_id):
+    # post_id と reply_id を両方使い、整合性をチェックする
+    reply = Reply.query.filter_by(id=reply_id, post_id=post_id).first_or_404()       
+
+    if request.method == 'GET':
+        return render_template("reply_method.html", post_id=post_id, reply=reply)
+    else:
+        reply.name = request.form.get('name') or '匿名'
+        body = request.form.get('body')
+
+        if body:
+            reply.body = body
+            db.session.commit()
+            flash('返信を編集しました。')
+            return redirect(f"/post/{post_id}")
+
+
+@app.route("/post/<int:post_id>/reply/<int:reply_id>/delete", methods=['POST'])
+def delete_reply(post_id, reply_id):
+    reply = Reply.query.filter_by(id=reply_id, post_id=post_id).first_or_404()
+    
+    db.session.delete(reply)
+    db.session.commit()
+    flash('返信を削除しました。')
+
+    return redirect(f"/post/{post_id}")
+
+
 # 404エラーが発生したときにこの関数が呼ばれる
 @app.errorhandler(404)
 def page_not_found(e):

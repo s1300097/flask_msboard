@@ -8,7 +8,7 @@ detail
 <div class="container py-5" style="max-width: 800px;">
     <div class="d-flex align-items-center justify-content-between mb-4">
         <div>
-            <a href="/" class="text-decoration-none text-muted"> <i class="bi bi-arrow-left"></i> ← 投稿一覧へ戻る </a>
+            <a href="/" class="text-decoration-none text-muted"> <i class="bi bi-arrow-left"></i> 投稿一覧へ戻る </a>
         </div>        
         <div>
             <a href="/edit/{{ post.id }}" class="btn btn-outline-primary">編集</a>
@@ -57,33 +57,37 @@ detail
     <hr class="my-4">
 
     <h5 class="mb-3">返信</h5> 
-        {% if post.replies %}
-            {% for reply in post.replies %}
-            <div class="d-flex mb-3">
-                <div class="flex-shrink-0 mx-2">
-                    {% if reply.name == post.user and post.user != "匿名" %}
-                        <div class="bg-primary text-white rounded-circle d-flex align-items-center justify-content-center" style="width: 36px; height: 36px;">
-                            {{ reply.name|first|upper }}
-                        </div>
-                    {% else %}
-                        <div class="bg-secondary text-white rounded-circle d-flex align-items-center justify-content-center" style="width: 36px; height: 36px;">
-                            {{ reply.name|first|upper }}
-                        </div>
-                    {% endif %}
-                </div>
-                <div class="flex-grow-1 ms-3">
-                <div class="d-flex align-items-baseline gap-2 mb-1">
-                    <div class="fw-bold mt-2">{{ reply.name }}</div>
-                    <small class="text-muted ml-1">{{ reply.date.strftime('%Y-%m-%d %H:%M') }}</small>
+    {% if post.replies %}
+        {% for reply in post.replies %}
+        <div class="d-flex mb-3">
+            <div class="flex-shrink-0 mx-2">
+                {% if reply.name == post.user and post.user != "匿名" %}
+                    <div class="bg-primary text-white rounded-circle d-flex align-items-center justify-content-center" style="width: 36px; height: 36px;">
+                        {{ reply.name|first|upper }}
                     </div>
-                <p class="mb-0" style="white-space: pre-wrap;">{{ reply.body }}</p>
-                </div>
+                {% else %}
+                    <div class="bg-secondary text-white rounded-circle d-flex align-items-center justify-content-center" style="width: 36px; height: 36px;">
+                        {{ reply.name|first|upper }}
+                    </div>
+                {% endif %}
             </div>
-            {% endfor %}
-        {% else %}
-            <div class="text-muted mb-4">返信はまだありません</div>
-            <div style="margin-bottom: 3.8rem;"></div>
-        {% endif %}
+            <div class="flex-grow-1 ms-3">
+            <div class="d-flex align-items-baseline gap-2 mb-1">
+                <div class="d-flex justify-content-between align-items-baseline mb-1">
+                    <div>
+                        <span class="fw-bold mt-2">{{ reply.name }}</span>
+                        <small class="text-muted ml-1">{{ reply.date.strftime('%Y-%m-%d %H:%M') }}</small>
+                    </div>
+                    <a href="/post/{{ post.id }}/reply/{{ reply.id }}/edit" class=""><i class="bi bi-pencil"></i></a>
+                </div>
+                <p class="mb-0" style="white-space: pre-wrap;">{{ reply.body }}</p>
+            </div>
+        </div>
+        {% endfor %}
+    {% else %}
+        <div class="text-muted mb-4">返信はまだありません</div>
+        <div style="margin-bottom: 3.8rem;"></div>
+    {% endif %}
 
     <div class="mt-4 p-3 border rounded bg-white shadow-sm">
         <h6 class="mb-3">新しい返信を投稿</h6>
